@@ -35,6 +35,7 @@ export const FloatingToolbar = ({ activeTool, setActiveTool, openToolboxTab }: F
             <div className="bg-white/90 backdrop-blur-xl rounded-[28px] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] border border-white max-w-min ring-1 ring-black/[0.03] p-2 flex flex-col gap-2 relative z-10">
                 {/* Select */}
                 <button
+                    type="button"
                     onClick={() => setActiveTool('select')}
                     className={`p-3 rounded-2xl transition-all duration-200 group ${activeTool === 'select' ? 'bg-sky-50 shadow-inner border border-sky-100/50' : 'hover:bg-sky-50/50 border border-transparent'}`}
                     title="Select (V)"
@@ -49,6 +50,7 @@ export const FloatingToolbar = ({ activeTool, setActiveTool, openToolboxTab }: F
                     onMouseLeave={() => setHoveredTool(null)}
                 >
                     <button
+                        type="button"
                         onClick={() => setActiveTool('draw_pen')}
                         className={`p-3 rounded-2xl transition-all duration-200 group ${isDrawTool ? 'bg-pink-50 shadow-inner border border-pink-100/50' : 'hover:bg-pink-50/50 border border-transparent'}`}
                         title="Draw (P)"
@@ -63,17 +65,17 @@ export const FloatingToolbar = ({ activeTool, setActiveTool, openToolboxTab }: F
                     {hoveredTool === 'draw' && (
                         <div className="absolute left-full top-0 pl-2 h-full z-50">
                             <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.15)] border border-white/50 ring-1 ring-black/[0.03] p-2 flex flex-col gap-1 min-w-[130px] animate-in slide-in-from-left-2 fade-in duration-200">
-                                <button onClick={() => setActiveTool('draw_pen')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'draw_pen' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
+                                <button type="button" onClick={() => setActiveTool('draw_pen')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'draw_pen' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
                                     <Pen className="w-4 h-4 text-slate-800" /> <span className="text-xs font-semibold">Pen</span>
                                 </button>
-                                <button onClick={() => setActiveTool('draw_marker')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'draw_marker' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
+                                <button type="button" onClick={() => setActiveTool('draw_marker')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'draw_marker' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
                                     <PenLine className="w-4 h-4 text-red-500" /> <span className="text-xs font-semibold">Marker</span>
                                 </button>
-                                <button onClick={() => setActiveTool('draw_highlighter')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'draw_highlighter' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
+                                <button type="button" onClick={() => setActiveTool('draw_highlighter')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'draw_highlighter' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
                                     <Highlighter className="w-4 h-4 text-yellow-500" /> <span className="text-xs font-semibold">Highlight</span>
                                 </button>
                                 <div className="h-px bg-neutral-100 w-full my-1 border-0"></div>
-                                <button onClick={() => setActiveTool('draw_eraser')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-red-50 hover:text-red-600 transition-colors ${activeTool === 'draw_eraser' ? 'bg-red-50 text-red-600' : 'text-neutral-700'}`}>
+                                <button type="button" onClick={() => setActiveTool('draw_eraser')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-red-50 hover:text-red-600 transition-colors ${activeTool === 'draw_eraser' ? 'bg-red-50 text-red-600' : 'text-neutral-700'}`}>
                                     <Eraser className="w-4 h-4" /> <span className="text-xs font-semibold">Eraser</span>
                                 </button>
                             </div>
@@ -83,6 +85,7 @@ export const FloatingToolbar = ({ activeTool, setActiveTool, openToolboxTab }: F
 
                 {/* Shapes */}
                 <button
+                    type="button"
                     onClick={() => { setActiveTool('shapes'); openToolboxTab('shapes'); }}
                     className={`p-3 rounded-2xl transition-all duration-200 group ${activeTool === 'shapes' ? 'bg-orange-50 shadow-inner border border-orange-100/50' : 'hover:bg-orange-50/50 border border-transparent'}`}
                     title="Shapes (S)"
@@ -97,6 +100,7 @@ export const FloatingToolbar = ({ activeTool, setActiveTool, openToolboxTab }: F
                     onMouseLeave={() => setHoveredTool(null)}
                 >
                     <button
+                        type="button"
                         onClick={() => setActiveTool('line_straight')}
                         className={`p-3 rounded-2xl transition-all duration-200 group ${isLineTool ? 'bg-cyan-50 shadow-inner border border-cyan-100/50' : 'hover:bg-cyan-50/50 border border-transparent'}`}
                         title="Line (L)"
@@ -110,13 +114,13 @@ export const FloatingToolbar = ({ activeTool, setActiveTool, openToolboxTab }: F
                     {hoveredTool === 'line' && (
                         <div className="absolute left-full top-0 pl-2 h-full z-50">
                             <div className="bg-white/95 backdrop-blur-xl rounded-2xl shadow-[0_20px_40px_-15px_rgba(0,0,0,0.15)] border border-white/50 ring-1 ring-black/[0.03] p-2 flex flex-col gap-1 min-w-[130px] animate-in slide-in-from-left-2 fade-in duration-200">
-                                <button onClick={() => setActiveTool('line_straight')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'line_straight' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
+                                <button type="button" onClick={() => setActiveTool('line_straight')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'line_straight' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
                                     <StraightLineIcon className="w-4 h-4 text-slate-800" /> <span className="text-xs font-semibold">Straight</span>
                                 </button>
-                                <button onClick={() => setActiveTool('line_curved')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'line_curved' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
+                                <button type="button" onClick={() => setActiveTool('line_curved')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'line_curved' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
                                     <CurvedLineIcon className="w-4 h-4 text-slate-800" /> <span className="text-xs font-semibold">Curved</span>
                                 </button>
-                                <button onClick={() => setActiveTool('line_elbow')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'line_elbow' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
+                                <button type="button" onClick={() => setActiveTool('line_elbow')} className={`p-2 rounded-xl flex items-center gap-3 hover:bg-neutral-50 transition-colors ${activeTool === 'line_elbow' ? 'bg-sky-50 text-sky-600' : 'text-neutral-700'}`}>
                                     <ElbowLineIcon className="w-4 h-4 text-slate-800" /> <span className="text-xs font-semibold">Elbow</span>
                                 </button>
                             </div>
@@ -126,6 +130,7 @@ export const FloatingToolbar = ({ activeTool, setActiveTool, openToolboxTab }: F
 
                 {/* Sticky Note */}
                 <button
+                    type="button"
                     onClick={() => { setActiveTool('sticky'); openToolboxTab('shapes'); }}
                     className={`p-3 rounded-2xl transition-all duration-200 group ${activeTool === 'sticky' ? 'bg-amber-50 shadow-inner border border-amber-100/50' : 'hover:bg-amber-50/50 border border-transparent'}`}
                     title="Sticky Note (N)"
@@ -135,6 +140,7 @@ export const FloatingToolbar = ({ activeTool, setActiveTool, openToolboxTab }: F
 
                 {/* Text */}
                 <button
+                    type="button"
                     onClick={() => { setActiveTool('text'); openToolboxTab('text'); }}
                     className={`p-3 rounded-2xl transition-all duration-200 group ${activeTool === 'text' ? 'bg-purple-50 shadow-inner border border-purple-100/50' : 'hover:bg-purple-50/50 border border-transparent'}`}
                     title="Text (T)"

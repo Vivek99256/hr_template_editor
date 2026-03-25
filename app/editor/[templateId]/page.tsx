@@ -17,6 +17,7 @@ import { TableBlock } from "../../../components/blocks/TableBlock";
 import { DrawingBlock } from "../../../components/blocks/DrawingBlock";
 import { LineBlock } from "../../../components/blocks/LineBlock";
 import { FloatingToolbar, WhiteboardTool } from "../../../components/editor/FloatingToolbar";
+import { JsonPreviewPanel } from "../../../components/editor/JsonPreviewPanel";
 import { TemplateService } from "../../../core/services/TemplateService";
 import { LocalStorageAdapter } from "../../../infrastructure/adapters/LocalStorageAdapter";
 
@@ -33,9 +34,6 @@ export default function EditorPage({ params }: { params: Promise<{ templateId: s
 
     useEffect(() => {
         setMounted(true);
-        const handleReset = () => setActiveTool('select');
-        window.addEventListener('reset-active-tool', handleReset);
-        return () => window.removeEventListener('reset-active-tool', handleReset);
     }, []);
 
     if (!mounted) {
@@ -70,6 +68,8 @@ export default function EditorPage({ params }: { params: Promise<{ templateId: s
                         </EditorCanvas>
 
                         <SettingsPanel />
+
+                        <JsonPreviewPanel />
                     </div>
                 </div>
             </Editor>

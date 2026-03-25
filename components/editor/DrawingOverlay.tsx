@@ -10,7 +10,7 @@ interface Point {
     y: number;
 }
 
-export const DrawingOverlay = ({ activeTool }: { activeTool: WhiteboardTool }) => {
+export const DrawingOverlay = React.memo(({ activeTool }: { activeTool: WhiteboardTool }) => {
     const { actions, query } = useEditor();
     const [isDrawing, setIsDrawing] = useState(false);
     const [currentPath, setCurrentPath] = useState<Point[]>([]);
@@ -19,24 +19,29 @@ export const DrawingOverlay = ({ activeTool }: { activeTool: WhiteboardTool }) =
 
     const addNodeToRoot = (nodeToCreate: any) => {
         // Determine the parent node - if a container is selected, add to it; otherwise add to ROOT
+        // Default to ROOT if we can't determine the selected node
         let parentId = "ROOT";
         if (selectedNodeId && selectedNodeId.size > 0) {
             const firstSelectedId = Array.from(selectedNodeId)[0] as string;
             const selectedNode = query.node(firstSelectedId).get();
-            if (selectedNode) {
-                const nodeName = selectedNode.data.name;
+            if (selectedNode && selectedNode.data) {
+                const nodeData = selectedNode.data;
+                const nodeName = nodeData?.name;
                 if (nodeName === 'Container' || nodeName === 'Grid' || nodeName === 'Frame') {
                     parentId = firstSelectedId;
                 }
             }
         }
 
-        const rootNode = query.node(parentId).get();
-        if (!rootNode) {
-            console.warn('Parent node not found, cannot add element');
-            return false;
-        }
+        console.log('addNodeToRoot: Adding node with parentId:', parentId);
         actions.addNodeTree(nodeToCreate, parentId);
+        console.log('addNodeToRoot: Node added successfully');
+
+        // Debug: Check if the node was actually added
+        const allNodes = query.getNodes();
+        console.log('addNodeToRoot: Total nodes in editor:', Object.keys(allNodes).length);
+        console.log('addNodeToRoot: Node IDs:', Object.keys(allNodes));
+
         return true;
     };
 
@@ -91,20 +96,24 @@ export const DrawingOverlay = ({ activeTool }: { activeTool: WhiteboardTool }) =
             // Spawn scalable LineBlock
             const lineType = activeTool.replace('line_', '');
             // We use a fixed height of 60 to give the SVG box enough breathing room for selection grabs
+            // Ensure coordinates are not negative to prevent elements being hidden
+            const safeX = Math.max(0, startNode.x);
+            const safeY = Math.max(0, startNode.y - 30);
+            const nodeWidth = Math.max(20, distance); // Prevent 0-width collapse
+            console.log('Creating line node:', { lineType, safeX, safeY, width: nodeWidth, angle });
             const nodeToCreate = query.parseReactElement(
                 <LineBlock
                     lineType={lineType}
-                    x={startNode.x}
-                    y={startNode.y - 30} // Shift by half-height so line is centered on cursor drag path
-                    width={Math.max(20, distance)} // Prevent 0-width collapse
+                    x={safeX}
+                    y={safeY}
+                    width={nodeWidth}
                     height={60}
                     rotation={angle}
                 />
             ).toNodeTree();
 
-            if (addNodeToRoot(nodeToCreate)) {
-                window.dispatchEvent(new CustomEvent('reset-active-tool')); // auto-reset to select after drawing a line
-            }
+            // Add the node without resetting tool to allow continuous drawing
+            addNodeToRoot(nodeToCreate);
         } else {
             // Drawing Mode
             // Calculate bounding box
@@ -131,11 +140,15 @@ export const DrawingOverlay = ({ activeTool }: { activeTool: WhiteboardTool }) =
                 return `${i === 0 ? 'M' : 'L'} ${relX} ${relY}`;
             }).join(' ');
 
+            // Ensure coordinates are not negative
+            const safeX = Math.max(0, finalX);
+            const safeY = Math.max(0, finalY);
+
             // Spawn block
             const nodeToCreate = query.parseReactElement(
                 <DrawingBlock
-                    x={finalX}
-                    y={finalY}
+                    x={safeX}
+                    y={safeY}
                     width={width}
                     height={height}
                     path={normalizedPathStr}
@@ -191,4 +204,4 @@ export const DrawingOverlay = ({ activeTool }: { activeTool: WhiteboardTool }) =
             )}
         </svg>
     );
-};
+});

@@ -21,14 +21,24 @@ export const ContainerBlock = ({
     zIndex,
     width,
     height,
+    display = "flex",
+    flexDirection = "column",
+    justifyContent = "flex-start",
+    alignItems = "stretch",
+    gap = "0px",
 }: any) => {
     const { connectors: { connect } } = useNode();
+
+    const displayClass = display === "grid" ? "grid" : display === "block" ? "block" : "flex";
+    const flexDirClass = flexDirection === "row" ? "flex-row" : "flex-col";
+    const justifyClass = justifyContent === "center" ? "justify-center" : justifyContent === "flex-end" ? "justify-end" : justifyContent === "space-between" ? "justify-between" : "justify-start";
+    const alignClass = alignItems === "center" ? "items-center" : alignItems === "flex-end" ? "items-end" : alignItems === "stretch" ? "items-stretch" : "items-start";
 
     return (
         <OverlayWrapper isOverlay={isOverlay} x={x} y={y} width={width} height={height} rotation={rotation} zIndex={zIndex}>
             <div
                 ref={(ref) => { if (ref) connect(ref); }}
-                className="group/container relative flex flex-col"
+                className={`group/container relative ${displayClass} ${flexDirClass} ${justifyClass} ${alignClass}`}
                 style={{
                     padding,
                     margin,
@@ -40,10 +50,11 @@ export const ContainerBlock = ({
                     width: width || "100%",
                     height: height || "100px",
                     minHeight: "100px",
+                    gap,
                 }}
             >
                 <div className="absolute top-[-20px] left-0 hidden group-hover/container:block text-[10px] text-primary font-mono bg-primary/10 px-1 rounded pointer-events-none whitespace-nowrap z-50">
-                    Container
+                    Container [{display} {flexDirection}]
                 </div>
                 {children}
             </div>
@@ -66,6 +77,67 @@ export const ContainerBlockSettings = ({ isDesignTab }: { isDesignTab?: boolean 
 
     return (
         <div className="flex flex-col space-y-6">
+            {/* Layout Section */}
+            <div className="border-b pb-4">
+                <h3 className="text-xs font-semibold text-neutral-500 uppercase tracking-wider mb-4">Layout</h3>
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="flex flex-col space-y-1">
+                        <label className="text-xs text-muted-foreground">Display</label>
+                        <select
+                            value={props.display || "flex"}
+                            onChange={(e) => setProp((p: any) => p.display = e.target.value)}
+                            className="flex h-8 rounded-md border border-input bg-transparent px-3 py-1 text-xs shadow-sm transition-colors"
+                        >
+                            <option value="flex">Flex</option>
+                            <option value="grid">Grid</option>
+                            <option value="block">Block</option>
+                        </select>
+                    </div>
+                    <div className="flex flex-col space-y-1">
+                        <label className="text-xs text-muted-foreground">Direction</label>
+                        <select
+                            value={props.flexDirection || "column"}
+                            onChange={(e) => setProp((p: any) => p.flexDirection = e.target.value)}
+                            className="flex h-8 rounded-md border border-input bg-transparent px-3 py-1 text-xs shadow-sm transition-colors"
+                        >
+                            <option value="column">Column</option>
+                            <option value="row">Row</option>
+                        </select>
+                    </div>
+                </div>
+                <div className="grid grid-cols-2 gap-4 mt-4">
+                    <div className="flex flex-col space-y-1">
+                        <label className="text-xs text-muted-foreground">Justify</label>
+                        <select
+                            value={props.justifyContent || "flex-start"}
+                            onChange={(e) => setProp((p: any) => p.justifyContent = e.target.value)}
+                            className="flex h-8 rounded-md border border-input bg-transparent px-3 py-1 text-xs shadow-sm transition-colors"
+                        >
+                            <option value="flex-start">Start</option>
+                            <option value="center">Center</option>
+                            <option value="flex-end">End</option>
+                            <option value="space-between">Between</option>
+                        </select>
+                    </div>
+                    <div className="flex flex-col space-y-1">
+                        <label className="text-xs text-muted-foreground">Align</label>
+                        <select
+                            value={props.alignItems || "stretch"}
+                            onChange={(e) => setProp((p: any) => p.alignItems = e.target.value)}
+                            className="flex h-8 rounded-md border border-input bg-transparent px-3 py-1 text-xs shadow-sm transition-colors"
+                        >
+                            <option value="stretch">Stretch</option>
+                            <option value="start">Start</option>
+                            <option value="center">Center</option>
+                            <option value="end">End</option>
+                        </select>
+                    </div>
+                </div>
+                <div className="mt-4">
+                    <SpacingControl label="Gap" value={props.gap || "0px"} onChange={(val) => setProp((p: any) => p.gap = val)} />
+                </div>
+            </div>
+
             <PositionControl
                 isOverlay={props.isOverlay}
                 x={props.x}
@@ -128,6 +200,11 @@ ContainerBlock.craft = {
         zIndex: 10,
         width: "100%",
         height: "100px",
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: "flex-start",
+        alignItems: "stretch",
+        gap: "0px",
     },
     rules: {
         canDrag: () => true,

@@ -60,7 +60,27 @@ export const OverlayWrapper = ({
 
             if (e.key === "Backspace" || e.key === "Delete") {
                 e.preventDefault();
-                deleteNode(id);
+
+                // Check if this is a top-level node before deleting
+                const nodeObj = query.node(id).get();
+                if (!nodeObj || !nodeObj.data) {
+                    console.warn('Node not found or invalid:', id);
+                    return;
+                }
+
+                const nodeData = nodeObj.data;
+                const hasParent = nodeData?.parent != null;
+
+                // Prevent deletion of top-level nodes (nodes without parent)
+                if (!hasParent) {
+                    console.warn('Cannot delete top-level node');
+                    return;
+                }
+
+                // Check if node is deletable
+                if (query.node(id).isDeletable()) {
+                    deleteNode(id);
+                }
             }
         };
 
@@ -68,7 +88,7 @@ export const OverlayWrapper = ({
         return () => {
             document.removeEventListener("keydown", handleKeyDown);
         };
-    }, [selected, id, deleteNode]);
+    }, [selected, id, deleteNode, query]);
 
     // 60FPS Hardware Transform Engine
     const { domRef, handlers, controls } = useOverlayTransform({
@@ -135,7 +155,30 @@ export const OverlayWrapper = ({
                 }}
             >
                 <TransformControls
-                    controls={{ ...controls, onDelete: () => deleteNode(id) }}
+                    controls={{
+                        ...controls, onDelete: () => {
+                            // Check if this is a top-level node before deleting
+                            const nodeObj = query.node(id).get();
+                            if (!nodeObj || !nodeObj.data) {
+                                console.warn('Node not found or invalid:', id);
+                                return;
+                            }
+
+                            const nodeData = nodeObj.data;
+                            const hasParent = nodeData?.parent != null;
+
+                            // Prevent deletion of top-level nodes (nodes without parent)
+                            if (!hasParent) {
+                                console.warn('Cannot delete top-level node');
+                                return;
+                            }
+
+                            // Check if node is deletable
+                            if (query.node(id).isDeletable()) {
+                                deleteNode(id);
+                            }
+                        }
+                    }}
                     handlers={handlers}
                     selected={selected}
                 >

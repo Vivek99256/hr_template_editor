@@ -18,21 +18,16 @@ export const EditorCanvas = ({ children, activeTool }: { children: React.ReactNo
     const handleCanvasClick = (e: React.MouseEvent<HTMLDivElement>) => {
         if (!activeTool || activeTool === 'select' || activeTool.startsWith('draw') || activeTool === 'shapes') return;
 
-        // Check if ROOT node exists before adding
-        const rootNode = query.node("ROOT").get();
-        if (!rootNode) {
-            console.warn('ROOT node not found, cannot add element');
-            return;
-        }
-
         // Determine the parent node - if a container is selected, add to it; otherwise add to ROOT
+        // Default to ROOT if we can't determine the selected node
         let parentId = "ROOT";
         if (selectedNodeId && selectedNodeId.size > 0) {
             const firstSelectedId = Array.from(selectedNodeId)[0] as string;
             const selectedNode = query.node(firstSelectedId).get();
-            if (selectedNode) {
+            if (selectedNode && selectedNode.data) {
                 // Check if the selected node can accept children (is a container-like element)
-                const nodeName = selectedNode.data.name;
+                const nodeData = selectedNode.data;
+                const nodeName = nodeData?.name;
                 if (nodeName === 'Container' || nodeName === 'Grid' || nodeName === 'Frame') {
                     parentId = firstSelectedId;
                 }
@@ -55,9 +50,6 @@ export const EditorCanvas = ({ children, activeTool }: { children: React.ReactNo
         if (nodeToCreate) {
             // Add to the determined parent (ROOT or selected container)
             actions.addNodeTree(nodeToCreate, parentId);
-
-            // Dispatch a custom event to notify page.tsx to reset tool to select
-            window.dispatchEvent(new CustomEvent('reset-active-tool'));
         }
     };
 

@@ -32,10 +32,13 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
             const firstSelectedId = Array.from(selectedNodeId)[0] as string;
             const selectedNode = query.node(firstSelectedId).get();
             if (selectedNode) {
-                const nodeName = selectedNode.data.name;
-                // Check if it's a container-like element that can accept children
-                if (nodeName === 'Container' || nodeName === 'Grid' || nodeName === 'Frame') {
-                    return firstSelectedId;
+                const nodeData = selectedNode.data;
+                if (nodeData) {
+                    const nodeName = nodeData.name;
+                    // Check if it's a container-like element that can accept children
+                    if (nodeName === 'Container' || nodeName === 'Grid' || nodeName === 'Frame') {
+                        return firstSelectedId;
+                    }
                 }
             }
         }
@@ -228,6 +231,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                             <div className="text-[10px] font-bold text-sky-600 uppercase tracking-widest mb-2">Shapes</div>
                             <div className="grid grid-cols-3 gap-2 mb-6">
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="square" instanceNumber={getShapeInstanceNumber('square')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('square');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="square" instanceNumber={instanceNum} />).toNodeTree();
@@ -239,6 +245,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <Square className="w-full h-full text-sky-500 fill-sky-400/20 drop-shadow-sm" />
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="rounded-square" instanceNumber={getShapeInstanceNumber('rounded-square')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('rounded-square');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="rounded-square" instanceNumber={instanceNum} />).toNodeTree();
@@ -250,6 +259,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <div className="w-full h-full rounded-xl bg-sky-200/50 border border-sky-400 group-hover:bg-sky-300/60 transition-colors"></div>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="circle" instanceNumber={getShapeInstanceNumber('circle')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('circle');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="circle" instanceNumber={instanceNum} />).toNodeTree();
@@ -261,6 +273,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <div className="w-full h-full rounded-full bg-sky-200/50 border border-sky-400 group-hover:bg-sky-300/60 transition-colors"></div>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="triangle" instanceNumber={getShapeInstanceNumber('triangle')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('triangle');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="triangle" instanceNumber={instanceNum} />).toNodeTree();
@@ -272,6 +287,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <Triangle className="w-8 h-8 text-sky-500 fill-sky-400/20 drop-shadow-sm" />
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="star" instanceNumber={getShapeInstanceNumber('star')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('star');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="star" instanceNumber={instanceNum} />).toNodeTree();
@@ -283,6 +301,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <Star className="w-8 h-8 text-sky-500 fill-sky-400/20 drop-shadow-sm" />
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="hexagon" instanceNumber={getShapeInstanceNumber('hexagon')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('hexagon');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="hexagon" instanceNumber={instanceNum} />).toNodeTree();
@@ -294,6 +315,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <Hexagon className="w-8 h-8 text-sky-500 fill-sky-400/20 drop-shadow-sm" />
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="diamond" instanceNumber={getShapeInstanceNumber('diamond')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('diamond');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="diamond" instanceNumber={instanceNum} />).toNodeTree();
@@ -305,6 +329,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="50,0 100,50 50,100 0,50" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="pentagon" instanceNumber={getShapeInstanceNumber('pentagon')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('pentagon');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="pentagon" instanceNumber={instanceNum} />).toNodeTree();
@@ -316,6 +343,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="50,0 100,38 82,100 18,100 0,38" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="octagon" instanceNumber={getShapeInstanceNumber('octagon')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('octagon');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="octagon" instanceNumber={instanceNum} />).toNodeTree();
@@ -327,6 +357,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="30,0 70,0 100,30 100,70 70,100 30,100 0,70 0,30" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="cross" instanceNumber={getShapeInstanceNumber('cross')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('cross');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="cross" instanceNumber={instanceNum} />).toNodeTree();
@@ -338,6 +371,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="32" height="32" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="35,0 65,0 65,35 100,35 100,65 65,65 65,100 35,100 35,65 0,65 0,35 35,35" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="arrow" instanceNumber={getShapeInstanceNumber('arrow')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('arrow');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="arrow" instanceNumber={instanceNum} />).toNodeTree();
@@ -349,6 +385,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="32" height="32" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="0,35 60,35 60,15 100,50 60,85 60,65 0,65" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="parallelogram" instanceNumber={getShapeInstanceNumber('parallelogram')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('parallelogram');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="parallelogram" instanceNumber={instanceNum} />).toNodeTree();
@@ -360,6 +399,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="25,0 100,0 75,100 0,100" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="trapezoid" instanceNumber={getShapeInstanceNumber('trapezoid')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('trapezoid');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="trapezoid" instanceNumber={instanceNum} />).toNodeTree();
@@ -371,6 +413,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="20,0 80,0 100,100 0,100" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="right-triangle" instanceNumber={getShapeInstanceNumber('right-triangle')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('right-triangle');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="right-triangle" instanceNumber={instanceNum} />).toNodeTree();
@@ -382,6 +427,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="0,0 100,100 0,100" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="chevron" instanceNumber={getShapeInstanceNumber('chevron')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('chevron');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="chevron" instanceNumber={instanceNum} />).toNodeTree();
@@ -393,6 +441,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="75,0 100,50 75,100 0,100 25,50 0,0" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="ribbon" instanceNumber={getShapeInstanceNumber('ribbon')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('ribbon');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="ribbon" instanceNumber={instanceNum} />).toNodeTree();
@@ -404,6 +455,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="0,0 100,0 100,100 50,75 0,100" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="message" instanceNumber={getShapeInstanceNumber('message')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('message');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="message" instanceNumber={instanceNum} />).toNodeTree();
@@ -415,6 +469,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="0,0 100,0 100,75 75,75 75,100 50,75 0,75" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="tag" instanceNumber={getShapeInstanceNumber('tag')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('tag');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="tag" instanceNumber={instanceNum} />).toNodeTree();
@@ -426,6 +483,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="0,0 75,0 100,50 75,100 0,100" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="shield" instanceNumber={getShapeInstanceNumber('shield')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('shield');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="shield" instanceNumber={instanceNum} />).toNodeTree();
@@ -437,6 +497,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="0,0 100,0 100,60 50,100 0,60" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="stairs" instanceNumber={getShapeInstanceNumber('stairs')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('stairs');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="stairs" instanceNumber={instanceNum} />).toNodeTree();
@@ -448,6 +511,9 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
                                     <svg width="28" height="28" viewBox="0 0 100 100" className="text-sky-500 fill-sky-400/20 drop-shadow-sm"><polygon points="0,0 50,0 50,50 100,50 100,100 0,100" /></svg>
                                 </div>
                                 <div
+                                    ref={(ref) => {
+                                        if (ref) connectors.create(ref, <ShapeBlock shapeType="beveled" instanceNumber={getShapeInstanceNumber('beveled')} />);
+                                    }}
                                     onClick={() => {
                                         const instanceNum = getShapeInstanceNumber('beveled');
                                         const nodeTree = query.parseReactElement(<ShapeBlock shapeType="beveled" instanceNumber={instanceNum} />).toNodeTree();
@@ -740,6 +806,6 @@ export const Toolbox = ({ activeTab, setActiveTab, isFloatingToolbarVisible, tog
 
                 </div>
             </div>
-        </div >
+        </div>
     );
 };

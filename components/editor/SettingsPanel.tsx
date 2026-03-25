@@ -15,7 +15,7 @@ export const SettingsPanel = () => {
             const props = node?.data?.props || {};
             
             // Map of component names to their displayName functions
-            const displayNameMap: Record<string, (props: any) => string> = {
+            const displayNameMap: Record<string, (p: any) => string> = {
                 'ShapeBlock': (p: any) => {
                     const shapeNames: Record<string, string> = {
                         'square': 'Square',
@@ -42,13 +42,22 @@ export const SettingsPanel = () => {
                     };
                     const shapeType = p?.shapeType || 'square';
                     const baseName = shapeNames[shapeType] || `Shape ${shapeType}`;
+                    // Check for instanceNumber prop
                     const instanceNum = p?.instanceNumber;
                     return instanceNum ? `${baseName} ${instanceNum}` : baseName;
                 },
                 'TextBlock': (p: any) => p?.html ? `Text: ${p.html.substring(0, 20)}...` : 'Text',
                 'ImageBlock': (p: any) => p?.src ? `Image: ${p.src.substring(0, 15)}...` : 'Image',
-                'ContainerBlock': () => 'Container',
-                'ButtonBlock': () => 'Button',
+                'ContainerBlock': (p: any) => {
+                    // Check for instanceNumber prop
+                    const instanceNum = p?.instanceNumber;
+                    return instanceNum ? `Container ${instanceNum}` : 'Container';
+                },
+                'ButtonBlock': (p: any) => {
+                    // Check for instanceNumber prop
+                    const instanceNum = p?.instanceNumber;
+                    return instanceNum ? `Button ${instanceNum}` : 'Button';
+                },
                 'DividerBlock': () => 'Divider',
                 'GridBlock': () => 'Grid',
                 'TableBlock': () => 'Table',
@@ -115,7 +124,7 @@ export const SettingsPanel = () => {
                             {selected.settings && React.createElement(selected.settings, { isDesignTab: true })}
                         </TabsContent>
 
-                        <TabsContent value="layers" className="p-0 m-0 w-full h-full max-h-[60vh] overflow-y-auto">
+                        <TabsContent value="layers" className="p-0 m-0 w-full h-full min-h-[300px] max-h-[70vh] overflow-y-auto">
                             <LayersPanel />
                         </TabsContent>
                     </Tabs>
